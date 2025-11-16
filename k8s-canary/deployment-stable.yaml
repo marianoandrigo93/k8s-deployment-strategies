@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canary-stable
+  namespace: canary-demo
+  labels:
+    app: canary-demo
+    role: stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: canary-demo
+  template:
+    metadata:
+      labels:
+        app: canary-demo
+        version: v1
+        role: stable
+    spec:
+      containers:
+        - name: canary-app
+          image: canary-stable:v1
+          ports:
+            - containerPort: 3000

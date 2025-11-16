@@ -1,0 +1,5 @@
+{
+  "name": "canary-v2",
+  "version": "2.0.0",
+  "main": "server.js"
+}
